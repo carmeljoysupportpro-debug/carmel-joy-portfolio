@@ -391,83 +391,48 @@
 @media(max-width:560px){.about-workspace{height:285px;width:100%;margin-top:1rem}.workspace-laptop{left:18%;width:60%}.workspace-calendar{right:5%;width:24%}.workspace-cup{left:5%;transform:translateZ(75px) scale(.85)}.workspace-headphones{left:7%;transform:translateZ(90px) rotateZ(-25deg) scale(.85)}.workspace-plant{left:3%;transform:translateZ(25px) scale(.8)}}
 @media(prefers-reduced-motion:reduce){.workspace-orbit,.workspace-laptop,.workspace-calendar,.workspace-spark{animation:none!important}}
 
-/* =================================
-   CARMEL JOY — PORTRAIT & 3D FIX
-   ================================= */
 
-/* Keep the hanging portrait inside its stage */
-.hanging-stage {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
-  margin-inline: auto;
-  overflow: visible;
-  perspective: 1400px;
+/* TOOLKIT REFRESH — logo tiles beside a practical skills list */
+.toolkit .skills-stage{padding:2.25rem 2rem 1.25rem;background:linear-gradient(135deg,#f2edf5 0%,#eaf1f4 52%,#f7eee9 100%)}
+.toolkit .skill-clusters{gap:1.65rem}
+.toolkit .skill-cluster{padding:1.35rem 1.4rem 1.45rem;border:1px solid #ffffffc9;border-radius:22px;background:linear-gradient(135deg,#ffffffa8,#ffffff58);box-shadow:0 12px 30px #76617d0b}
+.toolkit .skill-cluster-heading{margin:0 0 1.05rem .15rem}
+.toolkit .skill-cluster-heading h3{font-size:1.35rem}
+.toolkit .skill-cluster-heading p{font-size:.74rem}
+.toolkit-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(220px,.88fr);gap:1.4rem;align-items:center}
+.toolkit .skill-keyboard{display:grid;grid-template-columns:repeat(4,minmax(68px,1fr));gap:15px 13px;max-width:520px;margin:0;padding:1.1rem 1rem 1.35rem;transform:rotateX(15deg) rotateZ(-7deg) scale(.96);transform-style:preserve-3d;filter:drop-shadow(12px 18px 12px #5b4c6420)}
+.toolkit .skill-cluster:nth-child(2) .skill-keyboard,.toolkit .skill-cluster:nth-child(3) .skill-keyboard{transform:rotateX(15deg) rotateZ(-7deg) scale(.96)}
+.toolkit .skill-key{aspect-ratio:1.06/1}
+.toolkit .key-top{border-radius:17px}
+.toolkit .key-logo{height:46px;width:46px}
+.toolkit .key-logo img{width:35px;height:35px}
+.toolkit .key-fallback{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#ffffffef,#f1e9f5);color:#776184;font:700 .74rem 'DM Mono',monospace;box-shadow:0 3px 8px #76617d1a}
+.toolkit .key-fallback[hidden]{display:none!important}
+.toolkit .key-name{font-size:clamp(.56rem,.72vw,.69rem);font-weight:650}
+.toolkit-skills{align-self:stretch;padding:1.15rem 1.25rem;border-left:1px solid #cbbbd18a;display:flex;flex-direction:column;justify-content:center}
+.toolkit-skills-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;color:#91769d;font:600 .64rem 'DM Mono',monospace;letter-spacing:.16em}
+.toolkit-skills-heading i{font-style:normal;font-size:1.25rem;color:#c69bb9}
+.toolkit-skills ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.62rem}
+.toolkit-skills li{position:relative;padding-left:1.15rem;color:#6f6474;font-size:.78rem;line-height:1.45}
+.toolkit-skills li:before{content:"✦";position:absolute;left:0;top:.05rem;color:#b38db9;font-size:.68rem}
+.toolkit .skill-key:hover,.toolkit .skill-key:focus-visible{transform:translateZ(28px) scale(1.08) rotateZ(1deg)}
+.toolkit .skill-key:hover .key-top,.toolkit .skill-key:focus-visible .key-top{box-shadow:inset 0 3px 5px #ffffffd9,inset 0 -4px 8px #8e7e9b16,0 5px 0 var(--keyedge),0 8px 0 var(--keyshadow),0 15px 22px #51455b2e}
+.toolkit .skill-key:nth-child(3n+1){animation:toolkey-float 5.5s ease-in-out infinite}
+.toolkit .skill-key:nth-child(3n+2){animation:toolkey-float 6.2s ease-in-out infinite reverse}
+.toolkit .skill-key:nth-child(3n){animation:toolkey-float 5.8s ease-in-out infinite;animation-delay:-1.7s}
+@keyframes toolkey-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:850px){
+  .toolkit .skills-stage{padding:1rem}
+  .toolkit-split{grid-template-columns:1fr;gap:.7rem}
+  .toolkit .skill-keyboard{max-width:100%;grid-template-columns:repeat(5,minmax(55px,1fr));margin:0 auto;transform:rotateX(9deg) rotateZ(-3deg) scale(.98)!important}
+  .toolkit-skills{border-left:0;border-top:1px solid #cbbbd18a;padding:1rem .5rem .25rem}
+  .toolkit-skills ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem}
 }
-
-.hanging-card-wrap {
-  max-width: 330px;
-  width: min(330px, 78%);
-  margin-inline: auto;
-  transform-style: preserve-3d;
+@media(max-width:520px){
+  .toolkit .skill-cluster{padding:1rem .75rem}
+  .toolkit .skill-cluster-heading{margin-left:0}
+  .toolkit .skill-keyboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:.75rem .4rem 1rem}
+  .toolkit-skills ul{grid-template-columns:1fr}
+  .toolkit .key-name{font-size:.63rem}
 }
-
-.hanging-photo-window {
-  width: 100%;
-  height: 300px;
-  overflow: hidden;
-  background: #eee5f3;
-  border-radius: 7px;
-}
-
-.hanging-photo-window img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-/* Keep the 3D workspace within the About section */
-.about-workspace {
-  position: relative;
-  width: min(100%, 520px);
-  max-width: 100%;
-  height: 390px;
-  margin: 1.5rem auto;
-  overflow: hidden;
-  isolation: isolate;
-  box-sizing: border-box;
-}
-
-/* Prevent workspace elements from escaping their section */
-.about-grid > div {
-  min-width: 0;
-}
-
-.about-workspace *,
-.hanging-stage * {
-  box-sizing: border-box;
-}
-
-/* Mobile adjustments */
-@media (max-width: 680px) {
-  .hanging-stage {
-    height: 470px;
-    max-width: 100%;
-  }
-
-  .hanging-card-wrap {
-    width: min(290px, 82%);
-  }
-
-  .hanging-photo-window {
-    height: 260px;
-  }
-
-  .about-workspace {
-    width: 100%;
-    height: 285px;
-    margin: 1rem auto;
-  }
-}
+@media(prefers-reduced-motion:reduce){.toolkit .skill-key{animation:none!important}}

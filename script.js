@@ -143,6 +143,20 @@
     }
   }
 
+  // Toolkit icon grids gently respond to pointer movement.
+  document.querySelectorAll('.toolkit-split .skill-keyboard').forEach(keyboard => {
+    if (reduceMotion || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    keyboard.addEventListener('pointermove', event => {
+      const rect = keyboard.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      keyboard.style.transform = `rotateX(${15 - y * 5}deg) rotateZ(${-7 + x * 3}deg) scale(.98)`;
+    });
+    keyboard.addEventListener('pointerleave', () => {
+      keyboard.style.transform = '';
+    });
+  });
+
   // Filter the 3D software keycap clusters.
   const toolFilters = document.querySelectorAll('[data-tool-filter]');
   const toolGroups = document.querySelectorAll('[data-tool-group]');

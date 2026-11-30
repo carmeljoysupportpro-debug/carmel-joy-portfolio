@@ -1,7 +1,5 @@
-CARMEL JOY PORTFOLIO — FINAL REVIEW BUILD
+CARMEL JOY PORTFOLIO — UPDATED REVIEW BUILD
 
-This package includes the hanging draggable portrait card, updated Property Management responsibilities, WhatsApp contact, 3D software keycaps, One Stop GPS under Communication & Productivity, and the interactive 3D About workspace scene.
+Toolkit refreshed to match the supplied video reference: brand-logo key tiles on the left, a practical skills list on the right, soft 3D depth, hover lift and pointer-responsive tilt. Toolkits remain the first showcase after Expertise, with 22 tools across Communication & Productivity, CRM & Property Management, and Automation & Digital Tools. One Stop GPS is in Communication & Productivity.
 
-To publish with GitHub Pages, replace the existing index.html, styles.css, and script.js in the repository. Keep all included image files and resume.pdf in the repository root. Commit directly to main.
-
-The About workspace supports pointer-responsive tilt on desktop and touch-responsive tilt on mobile. Animations respect the device's reduced-motion setting.
+This package also retains the approved portfolio sections, portrait assets, resume and contact details. Before publishing, replace index.html, styles.css and script.js in the GitHub repository, and keep the included image assets and resume.pdf in the repository root.
