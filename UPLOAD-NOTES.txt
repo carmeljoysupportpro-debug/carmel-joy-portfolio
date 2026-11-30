@@ -1,5 +1,14 @@
-CARMEL JOY PORTFOLIO — ALL TOOL ICONS INCLUDED
+CARMEL JOY PORTFOLIO — EMBEDDED TOOL LOGOS + HOVER LABELS
 
-All 22 software tiles now use locally bundled SVG logo images in the tool-logos folder. They no longer rely on external Simple Icons image URLs, preventing broken image placeholders. Keep tool-logos/ in the same repository root as index.html, styles.css and script.js.
+All 22 software tiles now contain their SVG logo artwork directly inside index.html as embedded image data. The tool icons do not depend on a separate tool-logos folder or external image host, so they will still display when the page is deployed through GitHub Pages.
 
-To publish, extract this ZIP and upload/replace all files and the tool-logos folder in the GitHub Pages repository root.
+Each app tile also has an accessible label and a hover/focus tooltip showing the full app name. The app name remains printed on the tile itself.
+
+To publish:
+1. Extract this ZIP on your computer.
+2. Open the GitHub repository.
+3. Replace the existing index.html, styles.css and script.js with the updated versions.
+4. Keep the other portfolio image, resume and asset files in the repository.
+5. Commit the changes to the main branch.
+
+The tool-logos folder is included as a backup reference, but the page no longer needs it to display the icons.
