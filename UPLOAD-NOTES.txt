@@ -1,14 +1,16 @@
-CARMEL JOY PORTFOLIO — EMBEDDED TOOL LOGOS + HOVER LABELS
+CARMEL JOY PORTFOLIO — FINAL THREE-PHOTO + ID CARD UPDATE
 
-All 22 software tiles now contain their SVG logo artwork directly inside index.html as embedded image data. The tool icons do not depend on a separate tool-logos folder or external image host, so they will still display when the page is deployed through GitHub Pages.
+Photo placement:
+- carmel-candid-01.jpg: first casual portrait for the personal gallery.
+- carmel-hanging-portrait.jpg: MIDDLE photo (hair tied back, navy blazer) for the front of the hanging ID card.
+- carmel-candid-02.jpg: third professional portrait with voluminous curls for the personal gallery.
 
-Each app tile also has an accessible label and a hover/focus tooltip showing the full app name. The app name remains printed on the tile itself.
+Visual and interaction fixes:
+- Kept the warm ivory hero background and plain pastel-lavender portrait backgrounds.
+- Tightened the flower mark so it sits directly beside the Carmel Joy wordmark.
+- Fixed the hanging ID card so click/tap flips reliably on mouse, touch and keyboard, including devices with reduced-motion enabled.
+- Dragging still swings the card; tapping/clicking flips it.
+- The back of the ID card retains the LinkedIn QR code and LinkedIn, email and WhatsApp links.
 
 To publish:
-1. Extract this ZIP on your computer.
-2. Open the GitHub repository.
-3. Replace the existing index.html, styles.css and script.js with the updated versions.
-4. Keep the other portfolio image, resume and asset files in the repository.
-5. Commit the changes to the main branch.
-
-The tool-logos folder is included as a backup reference, but the page no longer needs it to display the icons.
+Replace the files in the GitHub Pages repository with the contents of this ZIP, keeping the folder structure and tool-logos directory. Then commit/push the changes. The site will update after GitHub Pages finishes deploying.

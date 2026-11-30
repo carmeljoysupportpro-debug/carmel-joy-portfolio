@@ -177,11 +177,12 @@
 
 
 
-  // Grab, drag and release the hanging portrait card. It swings back like a suspended keepsake.
+  // Hanging ID card: click/tap always flips; dragging swings it.
   const hangingCard = document.getElementById('hangingCard');
-  if (hangingCard && !reduceMotion) {
+  if (hangingCard) {
     let dragging = false;
     let movedEnough = false;
+    let suppressClick = false;
     let startX = 0, startY = 0, lastX = 0, lastTime = 0, velocityX = 0;
     let offsetX = 0, offsetY = 0;
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -190,24 +191,29 @@
       if (!dragging) return;
       dragging = false;
       hangingCard.classList.remove('is-dragging');
-      const rotation = clamp(velocityX * 0.055 + offsetX * 0.075, -24, 24);
-      hangingCard.style.setProperty('--drag-x', `${offsetX}px`);
-      hangingCard.style.setProperty('--drag-y', `${offsetY}px`);
-      hangingCard.style.setProperty('--release-rotation', `${rotation}deg`);
-      hangingCard.classList.remove('is-swinging');
-      void hangingCard.offsetWidth;
-      hangingCard.style.transform = '';
-      hangingCard.classList.add('is-swinging');
-      window.setTimeout(() => {
+      if (!reduceMotion) {
+        const rotation = clamp(velocityX * 0.055 + offsetX * 0.075, -24, 24);
+        hangingCard.style.setProperty('--drag-x', `${offsetX}px`);
+        hangingCard.style.setProperty('--drag-y', `${offsetY}px`);
+        hangingCard.style.setProperty('--release-rotation', `${rotation}deg`);
         hangingCard.classList.remove('is-swinging');
-        hangingCard.style.removeProperty('--drag-x');
-        hangingCard.style.removeProperty('--drag-y');
-        hangingCard.style.removeProperty('--release-rotation');
-      }, 1400);
+        void hangingCard.offsetWidth;
+        hangingCard.style.transform = '';
+        hangingCard.classList.add('is-swinging');
+        window.setTimeout(() => {
+          hangingCard.classList.remove('is-swinging');
+          hangingCard.style.removeProperty('--drag-x');
+          hangingCard.style.removeProperty('--drag-y');
+          hangingCard.style.removeProperty('--release-rotation');
+        }, 1400);
+      } else {
+        hangingCard.style.transform = '';
+      }
       offsetX = offsetY = velocityX = 0;
     };
 
     hangingCard.addEventListener('pointerdown', event => {
+      if (event.target.closest('a')) return;
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       dragging = true;
       movedEnough = false;
@@ -217,38 +223,49 @@
       velocityX = offsetX = offsetY = 0;
       hangingCard.classList.remove('is-swinging');
       hangingCard.classList.add('is-dragging');
-      hangingCard.setPointerCapture(event.pointerId);
-      event.preventDefault();
+      try { hangingCard.setPointerCapture(event.pointerId); } catch (_) {}
     });
+
     hangingCard.addEventListener('pointermove', event => {
       if (!dragging) return;
       offsetX = clamp(event.clientX - startX, -115, 115);
       offsetY = clamp(event.clientY - startY, -55, 85);
       if (Math.hypot(offsetX, offsetY) > 9) movedEnough = true;
-      const now = performance.now();
-      const dt = Math.max(1, now - lastTime);
-      velocityX = (event.clientX - lastX) / dt * 16;
-      lastX = event.clientX;
-      lastTime = now;
-      const rotation = clamp(offsetX * .12 + velocityX * .22, -25, 25);
-      hangingCard.style.transform = `translate3d(${offsetX}px,${offsetY}px,35px) rotateZ(${rotation}deg) rotateY(${clamp(offsetX*.045,-8,8)}deg)`;
+      if (!reduceMotion) {
+        const now = performance.now();
+        const dt = Math.max(1, now - lastTime);
+        velocityX = (event.clientX - lastX) / dt * 16;
+        lastX = event.clientX;
+        lastTime = now;
+        const rotation = clamp(offsetX * .12 + velocityX * .22, -25, 25);
+        hangingCard.style.transform = `translate3d(${offsetX}px,${offsetY}px,35px) rotateZ(${rotation}deg)`;
+      }
     });
+
     hangingCard.addEventListener('pointerup', () => {
-      const shouldFlip = !movedEnough;
+      if (movedEnough) suppressClick = true;
       finishDrag();
-      if (shouldFlip) hangingCard.classList.toggle('is-flipped');
     });
     hangingCard.addEventListener('pointercancel', finishDrag);
     hangingCard.addEventListener('lostpointercapture', finishDrag);
+
+    // A real click handler makes the flip reliable on touch, mouse and keyboard.
+    hangingCard.addEventListener('click', event => {
+      if (event.target.closest('a')) return;
+      if (suppressClick) {
+        suppressClick = false;
+        event.preventDefault();
+        return;
+      }
+      hangingCard.classList.toggle('is-flipped');
+      hangingCard.setAttribute('aria-pressed', String(hangingCard.classList.contains('is-flipped')));
+    });
+
     hangingCard.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         hangingCard.classList.toggle('is-flipped');
-        hangingCard.classList.remove('is-swinging');
-        void hangingCard.offsetWidth;
-        hangingCard.style.setProperty('--release-rotation', '12deg');
-        hangingCard.classList.add('is-swinging');
-        window.setTimeout(() => hangingCard.classList.remove('is-swinging'), 1400);
+        hangingCard.setAttribute('aria-pressed', String(hangingCard.classList.contains('is-flipped')));
       }
     });
   }

@@ -666,3 +666,15 @@
   .brand-flower{animation:none}
   .hanging-card-inner{transition:none}
 }
+
+
+/* Final polish: keep the wordmark flower snug to the name and ensure the ID flips. */
+.wordmark{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;line-height:1}
+.brand-flower{margin:0 0 0 1px;flex:0 0 auto;position:relative;top:0;font-size:23px;vertical-align:middle}
+.hanging-card{position:absolute;perspective:1400px;transform-style:preserve-3d;overflow:visible!important}
+.hanging-card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.2,1);border-radius:inherit}
+.hanging-card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hanging-card-front{transform:rotateY(0deg)}
+.hanging-card-back{transform:rotateY(180deg)}
+.hanging-card-wrap.is-flipped .hanging-card-inner{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.hanging-card-inner{transition:transform .01ms!important}}
