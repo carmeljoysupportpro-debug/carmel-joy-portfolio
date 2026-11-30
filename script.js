@@ -181,6 +181,7 @@
   const hangingCard = document.getElementById('hangingCard');
   if (hangingCard && !reduceMotion) {
     let dragging = false;
+    let movedEnough = false;
     let startX = 0, startY = 0, lastX = 0, lastTime = 0, velocityX = 0;
     let offsetX = 0, offsetY = 0;
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -209,6 +210,7 @@
     hangingCard.addEventListener('pointerdown', event => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       dragging = true;
+      movedEnough = false;
       startX = lastX = event.clientX;
       startY = event.clientY;
       lastTime = performance.now();
@@ -222,6 +224,7 @@
       if (!dragging) return;
       offsetX = clamp(event.clientX - startX, -115, 115);
       offsetY = clamp(event.clientY - startY, -55, 85);
+      if (Math.hypot(offsetX, offsetY) > 9) movedEnough = true;
       const now = performance.now();
       const dt = Math.max(1, now - lastTime);
       velocityX = (event.clientX - lastX) / dt * 16;
@@ -230,12 +233,17 @@
       const rotation = clamp(offsetX * .12 + velocityX * .22, -25, 25);
       hangingCard.style.transform = `translate3d(${offsetX}px,${offsetY}px,35px) rotateZ(${rotation}deg) rotateY(${clamp(offsetX*.045,-8,8)}deg)`;
     });
-    hangingCard.addEventListener('pointerup', finishDrag);
+    hangingCard.addEventListener('pointerup', () => {
+      const shouldFlip = !movedEnough;
+      finishDrag();
+      if (shouldFlip) hangingCard.classList.toggle('is-flipped');
+    });
     hangingCard.addEventListener('pointercancel', finishDrag);
     hangingCard.addEventListener('lostpointercapture', finishDrag);
     hangingCard.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
+        hangingCard.classList.toggle('is-flipped');
         hangingCard.classList.remove('is-swinging');
         void hangingCard.offsetWidth;
         hangingCard.style.setProperty('--release-rotation', '12deg');
