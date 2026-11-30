@@ -115,4 +115,23 @@
     deepRevealTargets.forEach(el => el.classList.add('visible'));
   }
 
+
+  // Interactive toolkit category filters.
+  const toolFilters = document.querySelectorAll('[data-tool-filter]');
+  const toolGroups = document.querySelectorAll('[data-tool-group]');
+  toolFilters.forEach(filter => {
+    filter.addEventListener('click', () => {
+      const selected = filter.dataset.toolFilter;
+      toolFilters.forEach(button => {
+        const active = button === filter;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      toolGroups.forEach(group => {
+        const show = selected === 'all' || group.dataset.toolGroup === selected;
+        group.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
 })();
