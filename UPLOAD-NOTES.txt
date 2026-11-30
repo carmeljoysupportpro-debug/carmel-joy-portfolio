@@ -1,0 +1,7 @@
+CARMEL JOY PORTFOLIO — FINAL REVIEW BUILD
+
+This package includes the hanging draggable portrait card, updated Property Management responsibilities, WhatsApp contact, 3D software keycaps, One Stop GPS under Communication & Productivity, and the interactive 3D About workspace scene.
+
+To publish with GitHub Pages, replace the existing index.html, styles.css, and script.js in the repository. Keep all included image files and resume.pdf in the repository root. Commit directly to main.
+
+The About workspace supports pointer-responsive tilt on desktop and touch-responsive tilt on mobile. Animations respect the device's reduced-motion setting.

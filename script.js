@@ -72,22 +72,6 @@
         element.style.transform = '';
       });
     };
-
-    const heroArt = document.querySelector('.hero-art');
-    if (heroArt) {
-      heroArt.addEventListener('pointermove', event => {
-        const rect = heroArt.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width - .5;
-        const py = (event.clientY - rect.top) / rect.height - .5;
-        heroArt.style.setProperty('--rx', `${py * -9}deg`);
-        heroArt.style.setProperty('--ry', `${px * 11}deg`);
-      });
-      heroArt.addEventListener('pointerleave', () => {
-        heroArt.style.setProperty('--rx', '0deg');
-        heroArt.style.setProperty('--ry', '0deg');
-      });
-    }
-
     document.querySelectorAll('.service-card').forEach(card => bindTilt(card, 7));
     document.querySelectorAll('.project-visual').forEach(panel => bindTilt(panel, 4));
     document.querySelectorAll('.personal-photo-frame').forEach(frame => bindTilt(frame, 3));
@@ -116,7 +100,50 @@
   }
 
 
-  // Interactive toolkit category filters.
+  // Pointer-responsive depth for the contact flower sculpture.
+  const contactScene = document.querySelector('.contact-orbit-scene');
+  if (contactScene && !reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    contactScene.addEventListener('pointermove', event => {
+      const rect = contactScene.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      contactScene.style.transform = `rotateX(${y * -10}deg) rotateY(${x * 12}deg) translateY(-3px)`;
+    });
+    contactScene.addEventListener('pointerleave', () => { contactScene.style.transform = ''; });
+  }
+
+
+  // Pointer-responsive 3D depth for the About workspace. Touch drag is supported,
+  // while vertical page scrolling remains available on small screens.
+  const aboutWorkspace = document.getElementById('aboutWorkspace');
+  if (aboutWorkspace && !reduceMotion) {
+    const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const setWorkspaceTilt = (clientX, clientY) => {
+      const rect = aboutWorkspace.getBoundingClientRect();
+      const x = (clientX - rect.left) / rect.width - .5;
+      const y = (clientY - rect.top) / rect.height - .5;
+      aboutWorkspace.style.setProperty('--tilt-x', `${-y * 8}deg`);
+      aboutWorkspace.style.setProperty('--tilt-y', `${x * 10}deg`);
+    };
+    if (finePointer) {
+      aboutWorkspace.addEventListener('pointermove', event => setWorkspaceTilt(event.clientX, event.clientY));
+      aboutWorkspace.addEventListener('pointerleave', () => {
+        aboutWorkspace.style.setProperty('--tilt-x', '0deg');
+        aboutWorkspace.style.setProperty('--tilt-y', '0deg');
+      });
+    } else {
+      aboutWorkspace.addEventListener('touchmove', event => {
+        if (!event.touches.length) return;
+        setWorkspaceTilt(event.touches[0].clientX, event.touches[0].clientY);
+      }, {passive:true});
+      aboutWorkspace.addEventListener('touchend', () => {
+        aboutWorkspace.style.setProperty('--tilt-x', '0deg');
+        aboutWorkspace.style.setProperty('--tilt-y', '0deg');
+      }, {passive:true});
+    }
+  }
+
+  // Filter the 3D software keycap clusters.
   const toolFilters = document.querySelectorAll('[data-tool-filter]');
   const toolGroups = document.querySelectorAll('[data-tool-group]');
   toolFilters.forEach(filter => {
@@ -128,10 +155,80 @@
         button.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       toolGroups.forEach(group => {
-        const show = selected === 'all' || group.dataset.toolGroup === selected;
-        group.classList.toggle('is-hidden', !show);
+        group.classList.toggle('is-hidden', selected !== 'all' && group.dataset.toolGroup !== selected);
       });
     });
   });
+
+
+
+
+  // Grab, drag and release the hanging portrait card. It swings back like a suspended keepsake.
+  const hangingCard = document.getElementById('hangingCard');
+  if (hangingCard && !reduceMotion) {
+    let dragging = false;
+    let startX = 0, startY = 0, lastX = 0, lastTime = 0, velocityX = 0;
+    let offsetX = 0, offsetY = 0;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    const finishDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      hangingCard.classList.remove('is-dragging');
+      const rotation = clamp(velocityX * 0.055 + offsetX * 0.075, -24, 24);
+      hangingCard.style.setProperty('--drag-x', `${offsetX}px`);
+      hangingCard.style.setProperty('--drag-y', `${offsetY}px`);
+      hangingCard.style.setProperty('--release-rotation', `${rotation}deg`);
+      hangingCard.classList.remove('is-swinging');
+      void hangingCard.offsetWidth;
+      hangingCard.style.transform = '';
+      hangingCard.classList.add('is-swinging');
+      window.setTimeout(() => {
+        hangingCard.classList.remove('is-swinging');
+        hangingCard.style.removeProperty('--drag-x');
+        hangingCard.style.removeProperty('--drag-y');
+        hangingCard.style.removeProperty('--release-rotation');
+      }, 1400);
+      offsetX = offsetY = velocityX = 0;
+    };
+
+    hangingCard.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragging = true;
+      startX = lastX = event.clientX;
+      startY = event.clientY;
+      lastTime = performance.now();
+      velocityX = offsetX = offsetY = 0;
+      hangingCard.classList.remove('is-swinging');
+      hangingCard.classList.add('is-dragging');
+      hangingCard.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+    hangingCard.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      offsetX = clamp(event.clientX - startX, -115, 115);
+      offsetY = clamp(event.clientY - startY, -55, 85);
+      const now = performance.now();
+      const dt = Math.max(1, now - lastTime);
+      velocityX = (event.clientX - lastX) / dt * 16;
+      lastX = event.clientX;
+      lastTime = now;
+      const rotation = clamp(offsetX * .12 + velocityX * .22, -25, 25);
+      hangingCard.style.transform = `translate3d(${offsetX}px,${offsetY}px,35px) rotateZ(${rotation}deg) rotateY(${clamp(offsetX*.045,-8,8)}deg)`;
+    });
+    hangingCard.addEventListener('pointerup', finishDrag);
+    hangingCard.addEventListener('pointercancel', finishDrag);
+    hangingCard.addEventListener('lostpointercapture', finishDrag);
+    hangingCard.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        hangingCard.classList.remove('is-swinging');
+        void hangingCard.offsetWidth;
+        hangingCard.style.setProperty('--release-rotation', '12deg');
+        hangingCard.classList.add('is-swinging');
+        window.setTimeout(() => hangingCard.classList.remove('is-swinging'), 1400);
+      }
+    });
+  }
 
 })();
