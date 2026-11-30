@@ -1,5 +1,5 @@
-CARMEL JOY PORTFOLIO — UPDATED REVIEW BUILD
+CARMEL JOY PORTFOLIO — ALL TOOL ICONS INCLUDED
 
-Toolkit refreshed to match the supplied video reference: brand-logo key tiles on the left, a practical skills list on the right, soft 3D depth, hover lift and pointer-responsive tilt. Toolkits remain the first showcase after Expertise, with 22 tools across Communication & Productivity, CRM & Property Management, and Automation & Digital Tools. One Stop GPS is in Communication & Productivity.
+All 22 software tiles now use locally bundled SVG logo images in the tool-logos folder. They no longer rely on external Simple Icons image URLs, preventing broken image placeholders. Keep tool-logos/ in the same repository root as index.html, styles.css and script.js.
 
-This package also retains the approved portfolio sections, portrait assets, resume and contact details. Before publishing, replace index.html, styles.css and script.js in the GitHub repository, and keep the included image assets and resume.pdf in the repository root.
+To publish, extract this ZIP and upload/replace all files and the tool-logos folder in the GitHub Pages repository root.
